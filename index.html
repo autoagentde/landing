@@ -1,0 +1,511 @@
+<!doctype html>
+<html lang="uk">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Автоексперт у Німеччині | Підбір, перевірка, доставка</title>
+        <meta name="description" content="Професійний підбір, перевірка та доставка вживаних авто з Німеччини по всій Європі. 10+ років досвіду, власне обладнання, велика команда." />
+        <style>
+            :root {
+                --bg-dark: #040404;
+                --bg-mid: #383347;
+                --brand: #7c595e;
+                --text: #eeeeef;
+                --muted: #9c9b9e;
+                --card: #17171a;
+                --ok: #4cc38a;
+                --radius: 18px;
+                --shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+            }
+
+            * {
+                box-sizing: border-box;
+            }
+
+            html,
+            body {
+                margin: 0;
+                font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+                color: var(--text);
+                background: radial-gradient(circle at 10% 10%, #4a3f5f 0%, transparent 35%), radial-gradient(circle at 85% 20%, #593e44 0%, transparent 40%), linear-gradient(180deg, var(--bg-mid), var(--bg-dark));
+                scroll-behavior: smooth;
+            }
+
+            a {
+                color: inherit;
+                text-decoration: none;
+            }
+
+            .container {
+                width: min(1140px, 92%);
+                margin: 0 auto;
+            }
+
+            header {
+                position: sticky;
+                top: 0;
+                z-index: 20;
+                backdrop-filter: blur(10px);
+                background: rgba(4, 4, 4, 0.75);
+                border-bottom: 1px solid rgba(238, 238, 239, 0.08);
+            }
+
+            .topbar {
+                min-height: 76px;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 16px;
+            }
+
+            .brand {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                font-weight: 700;
+                letter-spacing: 0.3px;
+            }
+
+            .brand img {
+                height: 62px;
+                object-fit: cover;
+                border-radius: 12px;
+                border: 1px solid rgba(238, 238, 239, 0.25);
+            }
+
+            .topbar .cta-mini {
+                background: var(--brand);
+                padding: 11px 16px;
+                border-radius: 12px;
+                font-weight: 600;
+                transition: transform 0.2s ease;
+            }
+
+            .topbar .cta-mini:hover {
+                transform: translateY(-2px);
+            }
+
+            section {
+                min-height: 92vh;
+                display: flex;
+                align-items: center;
+                padding: 70px 0;
+            }
+
+            h1,
+            h2 {
+                margin: 0 0 20px;
+                line-height: 1.15;
+            }
+
+            h1 {
+                font-size: clamp(2rem, 4.8vw, 3.8rem);
+                max-width: 900px;
+            }
+
+            h2 {
+                font-size: clamp(1.7rem, 3.4vw, 2.8rem);
+            }
+
+            p {
+                color: var(--muted);
+                line-height: 1.6;
+                margin: 0;
+            }
+
+            .hero-grid {
+                display: grid;
+                grid-template-columns: 1.1fr 0.9fr;
+                gap: 28px;
+                align-items: center;
+            }
+
+            .hero-card {
+                background: linear-gradient(145deg, rgba(124, 89, 94, 0.25), rgba(255, 255, 255, 0.03));
+                border: 1px solid rgba(238, 238, 239, 0.14);
+                box-shadow: var(--shadow);
+                padding: 28px;
+                border-radius: var(--radius);
+            }
+
+            .lead {
+                margin: 16px 0 26px;
+                font-size: clamp(1rem, 1.7vw, 1.2rem);
+                max-width: 700px;
+            }
+
+            .btn-row {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 12px;
+                margin-top: 10px;
+            }
+
+            .btn {
+                display: inline-block;
+                padding: 14px 20px;
+                border-radius: 12px;
+                font-weight: 700;
+                transition:
+                    transform 0.2s ease,
+                    background 0.2s ease;
+            }
+
+            .btn-primary {
+                background: var(--brand);
+                color: #fff;
+            }
+
+            .btn-secondary {
+                border: 1px solid rgba(238, 238, 239, 0.25);
+                background: rgba(255, 255, 255, 0.03);
+            }
+
+            .btn:hover {
+                transform: translateY(-2px);
+            }
+
+            .tag-row {
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 12px;
+                margin-top: 24px;
+            }
+
+            .tag {
+                background: rgba(255, 255, 255, 0.04);
+                border: 1px solid rgba(238, 238, 239, 0.15);
+                border-radius: 12px;
+                padding: 12px;
+                text-align: center;
+                font-weight: 600;
+            }
+
+            .screen-title {
+                margin-bottom: 34px;
+                max-width: 760px;
+            }
+
+            .cards {
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 16px;
+            }
+
+            .card {
+                background: var(--card);
+                border-radius: var(--radius);
+                padding: 24px;
+                border: 1px solid rgba(238, 238, 239, 0.1);
+                box-shadow: var(--shadow);
+            }
+
+            .card h3 {
+                margin: 0 0 12px;
+                font-size: 1.2rem;
+            }
+
+            .steps {
+                display: grid;
+                grid-template-columns: repeat(4, 1fr);
+                gap: 14px;
+            }
+
+            .step {
+                background: rgba(255, 255, 255, 0.04);
+                border-radius: var(--radius);
+                border: 1px solid rgba(238, 238, 239, 0.1);
+                padding: 18px;
+            }
+
+            .step .num {
+                width: 34px;
+                height: 34px;
+                border-radius: 50%;
+                display: grid;
+                place-items: center;
+                font-weight: 700;
+                margin-bottom: 10px;
+                background: var(--brand);
+            }
+
+            .stats {
+                display: grid;
+                grid-template-columns: repeat(4, 1fr);
+                gap: 12px;
+                margin-top: 16px;
+            }
+
+            .stat {
+                background: rgba(255, 255, 255, 0.03);
+                border: 1px solid rgba(238, 238, 239, 0.1);
+                border-radius: 14px;
+                padding: 18px;
+                text-align: center;
+            }
+
+            .stat b {
+                display: block;
+                font-size: 1.6rem;
+                color: #fff;
+                margin-bottom: 6px;
+            }
+
+            .ok-list {
+                margin-top: 18px;
+                display: grid;
+                gap: 10px;
+            }
+
+            .ok-item {
+                background: rgba(76, 195, 138, 0.12);
+                border: 1px solid rgba(76, 195, 138, 0.35);
+                color: #d8ffe9;
+                border-radius: 12px;
+                padding: 12px 14px;
+                font-weight: 600;
+            }
+
+            .contact-grid {
+                display: grid;
+                grid-template-columns: 1fr;
+                gap: 18px;
+            }
+
+            .messengers {
+                background: var(--card);
+                border: 1px solid rgba(238, 238, 239, 0.1);
+                border-radius: var(--radius);
+                padding: 24px;
+                box-shadow: var(--shadow);
+            }
+
+            .messenger-links {
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 12px;
+                margin-top: 18px;
+            }
+
+            .messenger-link {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                min-height: 72px;
+                padding: 14px;
+                border-radius: 14px;
+                border: 1px solid rgba(238, 238, 239, 0.2);
+                font-weight: 700;
+                letter-spacing: 0.2px;
+                transition: transform 0.2s ease, box-shadow 0.2s ease;
+            }
+
+            .messenger-link:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 14px 24px rgba(0, 0, 0, 0.28);
+            }
+
+            .messenger-link.whatsapp {
+                background: linear-gradient(135deg, #1e8f63, #4cc38a);
+                color: #fff;
+            }
+
+            .messenger-link.telegram {
+                background: linear-gradient(135deg, #256ea8, #3f9ce4);
+                color: #fff;
+            }
+
+            .messenger-link.viber {
+                background: linear-gradient(135deg, #6a3d8f, #8f60c2);
+                color: #fff;
+            }
+
+            footer {
+                padding: 28px 0 40px;
+                border-top: 1px solid rgba(238, 238, 239, 0.08);
+                color: var(--muted);
+                text-align: center;
+                background: rgba(0, 0, 0, 0.28);
+            }
+
+            @media (max-width: 980px) {
+                .hero-grid,
+                .contact-grid {
+                    grid-template-columns: 1fr;
+                }
+
+                .cards {
+                    grid-template-columns: 1fr;
+                }
+                .steps {
+                    grid-template-columns: repeat(2, 1fr);
+                }
+                .stats {
+                    grid-template-columns: repeat(2, 1fr);
+                }
+                .tag-row {
+                    grid-template-columns: 1fr;
+                }
+                section {
+                    min-height: auto;
+                }
+
+                .messenger-links {
+                    grid-template-columns: 1fr;
+                }
+            }
+
+            @media (max-width: 560px) {
+                .steps,
+                .stats {
+                    grid-template-columns: 1fr;
+                }
+
+                .topbar {
+                    flex-direction: column;
+                    padding: 12px 0;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <header>
+            <div class="container topbar">
+                <a href="#top" class="brand">
+                    <img src="logo.jpg" alt="Логотип автоексперта" />
+                    <span>AUTO AGENT DE</span>
+                </a>
+                <a class="cta-mini" href="#contact">Отримати консультацію</a>
+            </div>
+        </header>
+
+        <main id="top">
+            <section>
+                <div class="container hero-grid">
+                    <div>
+                        <h1>Підбір, перевірка та доставка вживаних авто з Німеччини по всій Європі</h1>
+                        <p class="lead">Приватна група автоекспертів з досвідом понад 10 років. Працюємо швидко, прозоро та на результат: від пошуку за вашими параметрами до передачі авто у вашому місті.</p>
+                        <div class="btn-row">
+                            <a class="btn btn-primary" href="#contact">Залишити заявку</a>
+                            <a class="btn btn-secondary" href="#services">Дивитися послуги</a>
+                        </div>
+                        <div class="tag-row">
+                            <div class="tag">10+ років досвіду</div>
+                            <div class="tag">Професійне обладнання</div>
+                            <div class="tag">Велика команда експертів</div>
+                        </div>
+                    </div>
+
+                    <div class="hero-card">
+                        <h3>Що ви отримуєте</h3>
+                        <p>Підбір авто без зайвого ризику, чесну перевірку, юридичну чистоту угоди та безпечну логістику до будь-якого куточка Європи.</p>
+                        <div class="ok-list">
+                            <div class="ok-item">Робота українською та російською мовами</div>
+                            <div class="ok-item">Персональний супровід на кожному етапі</div>
+                            <div class="ok-item">Фото/відео звіт та технічні висновки</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="services">
+                <div class="container">
+                    <div class="screen-title">
+                        <h2>Що робить експерт</h2>
+                        <p>Три ключові напрямки, які закривають весь цикл купівлі авто з Німеччини.</p>
+                    </div>
+                    <div class="cards">
+                        <article class="card">
+                            <h3>1. Пошук авто під ваш запит</h3>
+                            <p>Підбираємо авто за конкретними параметрами: бюджет, марка, рік, пробіг, тип двигуна, комплектація. Працюємо з ринком Німеччини, включно з дилерами та перевіреними продавцями.</p>
+                        </article>
+                        <article class="card">
+                            <h3>2. Повна перевірка стану</h3>
+                            <p>Оглядаємо технічний і візуальний стан, перевіряємо правдивість пробігу та історії обслуговування, виявляємо приховані дефекти і ризики до купівлі.</p>
+                        </article>
+                        <article class="card">
+                            <h3>3. Викуп і доставка</h3>
+                            <p>Організовуємо безпечний викуп, оформлення документів та доставку в будь-яку країну і місто Європи. Ви отримуєте авто у погоджений термін.</p>
+                        </article>
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <div class="container">
+                    <div class="screen-title">
+                        <h2>Як проходить робота</h2>
+                        <p>Простий процес, де ви завжди розумієте поточний етап і наступний крок.</p>
+                    </div>
+                    <div class="steps">
+                        <div class="step">
+                            <div class="num">1</div>
+                            <b>Бриф</b>
+                            <p>Уточнюємо ваші параметри, бюджет і дедлайн.</p>
+                        </div>
+                        <div class="step">
+                            <div class="num">2</div>
+                            <b>Підбір</b>
+                            <p>Формуємо короткий список найкращих варіантів у Німеччині.</p>
+                        </div>
+                        <div class="step">
+                            <div class="num">3</div>
+                            <b>Діагностика</b>
+                            <p>Робимо експертну перевірку авто та надсилаємо звіт.</p>
+                        </div>
+                        <div class="step">
+                            <div class="num">4</div>
+                            <b>Доставка</b>
+                            <p>Викуп, документи, перевезення та передача авто клієнту.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <div class="container">
+                    <div class="screen-title">
+                        <h2>Чому звертаються до нас</h2>
+                        <p>Результат, швидкість і контроль якості на кожному етапі.</p>
+                    </div>
+                    <div class="stats">
+                        <div class="stat"><b>10+</b><span>років практики</span></div>
+                        <div class="stat"><b>1000+</b><span>перевірених авто</span></div>
+                        <div class="stat"><b>ЄС</b><span>доставка по всій Європі</span></div>
+                        <div class="stat"><b>24/7</b><span>звʼязок з клієнтом</span></div>
+                    </div>
+                    <div class="ok-list">
+                        <div class="ok-item">Працюємо з професійним обладнанням для діагностики</div>
+                        <div class="ok-item">Велика команда: підбірники, діагности, логісти, супровід</div>
+                        <div class="ok-item">Безпечна угода та повна прозорість перевірок</div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="contact">
+                <div class="container">
+                    <div class="screen-title">
+                        <h2>Отримайте підбір авто під ваш бюджет</h2>
+                        <p>Натискайте зручний месенджер і пишіть напряму. Відповідаємо швидко.</p>
+                    </div>
+                    <div class="contact-grid">
+                        <aside class="messengers">
+                            <h3>Контакти</h3>
+                            <p style="margin-bottom: 14px">Оперативна консультація українською та російською.</p>
+                            <div class="messenger-links">
+                                <a class="messenger-link telegram" href="https://t.me/auto_agent_de" target="_blank" rel="noopener">Telegram</a>
+                                <a class="messenger-link whatsapp" href="https://wa.me/4915511484494" target="_blank" rel="noopener">WhatsApp</a>
+                                <a class="messenger-link viber" href="viber://chat?number=%2B4915511484494">Viber</a>
+                            </div>
+                            <p style="margin-top: 14px">Телефон: <a href="tel:+4915511484494">+49 155 1148 4494</a></p>
+                        </aside>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <div class="container">© 2026 AUTO AGENT DE. Підбір, перевірка, купівля та доставка авто з Німеччини.</div>
+        </footer>
+    </body>
+</html>
